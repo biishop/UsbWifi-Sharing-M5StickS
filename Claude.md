@@ -75,6 +75,4 @@ Stick d'un PC apparaît automatiquement sur le Stick de l'autre PC, sans
    c. Liaison Wi-Fi entre les deux Sticks et synchronisation des fichiers.
    d. Événements
    
-   Les 2 M5StickS3 sont connecté au PC. Utilise le PC comme tu veux des agents pour faire des tests de debit. Il faut avoir au moins 3Mo/second. J4ai jmais utiliser completement des IA avec des agents autonome alors montre moi pour ce projet comment ca fonctionne et si il faut faire des choses en plus.
-   
    
