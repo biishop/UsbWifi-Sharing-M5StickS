@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=5.5"
+  # Version epinglee : fs_preerase.c depend de la structure interne esp_littlefs_t
+  joltwallet/littlefs: "==1.23.4"
+  # Version epinglee : mtp_ops.c contourne un defaut du pilote MTP de cette version
+  espressif/tinyusb: "==0.21.0~6"

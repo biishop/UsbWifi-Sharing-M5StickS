@@ -1,0 +1,66 @@
+// Configuration TinyUSB : device Full Speed, une seule classe (MTP).
+#pragma once
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define CFG_TUSB_OS               OPT_OS_FREERTOS
+// 0 en temps normal ; 2 trace toute la pile USB sur l'UART (diagnostic).
+#define CFG_TUSB_DEBUG            0
+
+#define CFG_TUD_ENABLED           1
+#define CFG_TUD_MAX_SPEED         OPT_MODE_FULL_SPEED
+#define CFG_TUD_ENDPOINT0_SIZE    64
+
+#define CFG_TUSB_MEM_SECTION
+#define CFG_TUSB_MEM_ALIGN        __attribute__((aligned(4)))
+
+//------------- Classe MTP -------------//
+#define CFG_TUD_MTP               1
+// Tampon de transfert : doit rester une puissance de deux (logique ZLP du pilote).
+#define CFG_TUD_MTP_EP_BUFSIZE    4096
+#define CFG_TUD_MTP_EP_CONTROL_BUFSIZE  16
+
+#define CFG_TUD_MTP_DEVICEINFO_EXTENSIONS   "microsoft.com: 1.0; "
+#define CFG_TUD_MTP_DEVICEINFO_SUPPORTED_OPERATIONS \
+   MTP_OP_GET_DEVICE_INFO, \
+   MTP_OP_OPEN_SESSION, \
+   MTP_OP_CLOSE_SESSION, \
+   MTP_OP_GET_STORAGE_IDS, \
+   MTP_OP_GET_STORAGE_INFO, \
+   MTP_OP_GET_NUM_OBJECTS, \
+   MTP_OP_GET_OBJECT_HANDLES, \
+   MTP_OP_GET_OBJECT_INFO, \
+   MTP_OP_GET_OBJECT, \
+   MTP_OP_GET_PARTIAL_OBJECT, \
+   MTP_OP_DELETE_OBJECT, \
+   MTP_OP_SEND_OBJECT_INFO, \
+   MTP_OP_SEND_OBJECT, \
+   MTP_OP_GET_DEVICE_PROP_DESC, \
+   MTP_OP_GET_DEVICE_PROP_VALUE, \
+   MTP_OP_GET_OBJECT_PROPS_SUPPORTED, \
+   MTP_OP_GET_OBJECT_PROP_DESC, \
+   MTP_OP_GET_OBJECT_PROP_VALUE, \
+   MTP_OP_SET_OBJECT_PROP_VALUE
+
+#define CFG_TUD_MTP_DEVICEINFO_SUPPORTED_EVENTS \
+   MTP_EVENT_OBJECT_ADDED, \
+   MTP_EVENT_OBJECT_REMOVED, \
+   MTP_EVENT_OBJECT_INFO_CHANGED, \
+   MTP_EVENT_STORAGE_INFO_CHANGED
+
+#define CFG_TUD_MTP_DEVICEINFO_SUPPORTED_DEVICE_PROPERTIES \
+   MTP_DEV_PROP_DEVICE_FRIENDLY_NAME
+
+#define CFG_TUD_MTP_DEVICEINFO_CAPTURE_FORMATS \
+   MTP_OBJ_FORMAT_UNDEFINED, \
+   MTP_OBJ_FORMAT_ASSOCIATION
+
+#define CFG_TUD_MTP_DEVICEINFO_PLAYBACK_FORMATS \
+   MTP_OBJ_FORMAT_UNDEFINED, \
+   MTP_OBJ_FORMAT_ASSOCIATION
+
+#ifdef __cplusplus
+}
+#endif
