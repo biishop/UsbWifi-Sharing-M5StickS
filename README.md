@@ -7,6 +7,8 @@ le Stick de l'autre PC.
 
     PC A -- USB -- Stick A  ~~~ Wi-Fi ~~~  Stick B -- USB -- PC B
 
+![Les deux Sticks synchronisés, rôle A en haut et rôle B en bas](git_readme1.jpg)
+
 Les deux Sticks reçoivent le même firmware. Le rôle (A ou B) se choisit au
 premier démarrage.
 
